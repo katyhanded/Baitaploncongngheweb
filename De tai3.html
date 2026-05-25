@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Phí Ký Túc Xá</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .tab-content { padding: 20px; background: #fff; border: 1px solid #dee2e6; border-top: none; border-radius: 0 0 5px 5px; }
+        .jumbotron { padding: 2rem 1rem; margin-bottom: 2rem; background-color: #e9ecef; border-radius: .3rem; }
+    </style>
+</head>
+<body>
+
+<div class="container my-4">
+    <ul class="nav nav-tabs" id="myTab" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home" type="button" role="tab">Trang Chủ</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="manage-tab" data-bs-toggle="tab" data-bs-target="#manage" type="button" role="tab">Trang Quản Lý</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="debug-tab" data-bs-toggle="tab" data-bs-target="#debug" type="button" role="tab">Trang Debug</button>
+        </li>
+    </ul>
+
+    <div class="tab-content" id="myTabContent">
+        
+        <div class="tab-pane fade show active" id="home" role="tabpanel">
+            <div class="jumbotron text-center bg-primary text-white p-5 rounded-3 mb-4">
+                <h1 class="display-4">Chào mừng các thành viên trong phòng!</h1>
+                <p class="lead">Hệ thống quản lý chi phí và thành viên phòng ký túc xá.</p>
+            </div>
+            
+            <h3 class="mb-3">Thông tin thành viên</h3>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title text-success">Lê An Thái</h5>
+                            <p class="card-text"><strong>MSSV:</strong> 254D4800351 (Lẻ)</p>
+                            <p class="card-text"><strong>Chức vụ:</strong> Trưởng phòng</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title text-success">Nguyễn Nam Sơn</h5>
+                            <p class="card-text"><strong>MSSV:</strong> 254D4800352 (Chẵn)</p>
+                            <p class="card-text"><strong>Chức vụ:</strong> Thành viên</p>
+                        </div>
+                    </div>
+</div>
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title text-success">Lê Văn Quân</h5>
+                            <p class="card-text"><strong>MSSV:</strong> 254D4800355 (Lẻ)</p>
+                            <p class="card-text"><strong>Chức vụ:</strong> Thành viên</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-5">
+                <h3>Hình ảnh tập thể phòng</h3>
+                <div class="card p-2 text-center bg-light">
+                    <img src="https://cdn1z.reatimes.vn/mediav2/media_old/upload/Oox5qkEmr8n2HmI9sdRzg/files/728892355177037223870735685770885760286720n.jpg" class="img-fluid rounded mx-auto d-block" alt="Ảnh tập thể phòng ký túc xá" style="max-height: 400px; object-fit: cover;">
+                    <div class="card-footer text-muted mt-2">Ảnh chụp trước cửa phòng trọ</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="manage" role="tabpanel">
+            <h3 class="mb-4">Form Nhập Hóa Đơn</h3>
+            
+            <div id="alertLimit" class="alert alert-danger d-none" role="alert">
+                ⚠️ <strong>Cảnh báo:</strong> Quỹ phòng đã vượt định mức (Tổng tiền > 1.5 triệu)!
+            </div>
+
+            <form id="invoiceForm" class="row g-3 needs-validation" novalidate>
+                <div class="col-md-6">
+                    <label class="form-label">Mã số sinh viên người đóng/thanh toán</label>
+                    <input type="text" id="studentId" class="form-control" placeholder="Nhập MSSV để kiểm tra chẵn/lẻ" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Người thanh toán (Họ tên)</label>
+                    <input type="text" id="payerName" class="form-control" required>
+                </div>
+                <div class="col-md-12">
+                    <label class="form-label">Nội dung hóa đơn</label>
+                    <input type="text" id="invoiceContent" class="form-control" placeholder="Ví dụ: Tiền điện, Tiền nước..." required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Số tiền (VNĐ)</label>
+                    <input type="number" id="amount" class="form-control" min="0" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Ngày thanh toán</label>
+                    <input type="date" id="paymentDate" class="form-control" required>
+                </div>
+                <div class="col-12">
+                    <button class="btn btn-primary" type="submit">Thêm hóa đơn</button>
+                </div>
+</form>
+
+            <hr class="my-5">
+
+            <h3 class="mb-3">Danh Sách Hóa Đơn Chi Tiết</h3>
+            <div class="table-responsive">
+                <table class="table table-striped table-bordered align-middle" id="invoiceTable">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>MSSV</th>
+                            <th>Người thanh toán</th>
+                            <th>Nội dung hóa đơn</th>
+                            <th>Số tiền (VNĐ)</th>
+                            <th>Ngày thanh toán</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                    <tfoot class="table-light fw-bold">
+                        <tr>
+                            <td colspan="3" class="text-end">Tổng cộng:</td>
+                            <td id="totalAmountCell" class="text-danger">0 VNĐ</td>
+                            <td></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="debug" role="tabpanel">
+            <h3>Trang Debug & Sửa Lỗi Code</h3>
+            <p class="text-muted">Dưới đây là phần thực hiện theo yêu cầu sửa lỗi đoạn mã JavaScript đếm ngược trong đề bài.</p>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <h5 class="text-danger">1. Đoạn mã gốc (Có lỗi):</h5>
+                    <pre class="bg-dark text-light p-3 rounded"><code>let timeLeft = 60;
+function startTimer() {
+    setInterval(function() {
+        if (timeLeft > 0) {
+            timeLeft --;
+            document.getElementById("timer").value = timeLeft;
+        } else {
+            alert("Hết giờ!");
+            stopInterval();
+        }
+    }, 100);
+}</code></pre>
+                </div>
+
+                <div class="col-md-6">
+                    <h5 class="text-success">2. Đoạn mã đã sửa lỗi hoàn chỉnh (Kèm chú thích):</h5>
+                    <pre class="bg-dark text-light p-3 rounded"><code>// Giải thích các lỗi đã tìm thấy và sửa đổi:
+// Lỗi 1: Hàm stopInterval() không tồn tại trong JS, phải đổi thành clearInterval().
+// Lỗi 2: Để xóa được interval, phải gán setInterval vào một biến (ví dụ: timerId).
+// Lỗi 3: "document.getElementById('timer').value" áp dụng cho thẻ input. 
+//        Nếu hiển thị ra thẻ div/span thì nên dùng .innerText hoặc .textContent.
+// Lỗi 4: Thời gian chạy là 100ms (0.1 giây), nếu đếm ngược theo giây thì sửa thành 1000ms.
+
+let timeLeft = 60;
+let timerId; // Biến dùng để lưu định danh của Interval để xóa sau này
+
+function startTimer() {
+    // Tránh việc bấm nút nhiều lần tạo ra nhiều bộ chạy song song
+    if (timerId) clearInterval(timerId);
+timerId = setInterval(function() {
+        if (timeLeft > 0) {
+            timeLeft--;
+            // Đã sửa thành textContent để hiển thị lên thẻ span/div dễ dàng
+            document.getElementById("timerDisplay").textContent = timeLeft;
+        } else {
+            alert("Hết giờ!");
+            clearInterval(timerId); // Đã sửa lỗi: Dùng clearInterval thay vì stopInterval
+        }
+    }, 1000); // Đã sửa thành 1000ms để đếm ngược chuẩn theo từng giây
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="card mt-3">
+                <div class="card-body text-center">
+                    <h5>Chạy thử bộ đếm ngược (Timer)</h5>
+                    <div class="display-3 my-2 text-primary" id="timerDisplay">60</div>
+                    <button class="btn btn-warning" onclick="startTimer()">Bắt đầu đếm ngược</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // --- PHẦN 1: XỬ LÝ LOGIC TRANG QUẢN LÝ ---
+    const invoiceForm = document.getElementById('invoiceForm');
+    const invoiceTableBody = document.querySelector('#invoiceTable tbody');
+    const totalAmountCell = document.getElementById('totalAmountCell');
+    const alertLimit = document.getElementById('alertLimit');
+    
+    let totalAmount = 0; // Biến lưu tổng tiền của phòng
+
+    invoiceForm.addEventListener('submit', function(event) {
+        event.preventDefault(); // Ngăn trang bị reload lại khi submit form
+
+        // Kiểm tra tính hợp lệ của Form theo chuẩn Bootstrap
+        if (!invoiceForm.checkValidity()) {
+            event.stopPropagation();
+            invoiceForm.classList.add('was-validated');
+            return;
+        }
+
+        // Lấy dữ liệu từ các ô Input
+        const studentId = document.getElementById('studentId').value.trim();
+        const payerName = document.getElementById('payerName').value.trim();
+        const invoiceContent = document.getElementById('invoiceContent').value.trim();
+        const amount = parseFloat(document.getElementById('amount').value);
+        const paymentDate = document.getElementById('paymentDate').value;
+
+        // Tạo một dòng mới (tr) trong bảng dữ liệu
+        const newRow = document.createElement('tr');
+        newRow.innerHTML = `
+            <td>${studentId}</td>
+            <td>${payerName}</td>
+            <td>${invoiceContent}</td>
+            <td>${amount.toLocaleString('vi-VN')} VNĐ</td>
+            <td>${paymentDate}</td>
+        `;
+
+        // RÀNG BUỘC ĐỊNH DANH: Kiểm tra số cuối cùng của Mã số sinh viên
+        // Lấy ký tự cuối cùng và chuyển thành số nguyên
+        const lastChar = studentId.charAt(studentId.length - 1);
+const lastDigit = parseInt(lastChar);
+
+        if (!isNaN(lastDigit)) {
+            if (lastDigit % 2 !== 0) {
+                // Thừa hành: MSSV kết thúc bằng SỐ LẺ -> Chèn bản ghi vào ĐẦU BẢNG
+                invoiceTableBody.insertBefore(newRow, invoiceTableBody.firstChild);
+            } else {
+                // Thừa hành: MSSV kết thúc bằng SỐ CHẴN -> Chèn bản ghi vào CUỐI BẢNG
+                invoiceTableBody.appendChild(newRow);
+            }
+        } else {
+            // Trường hợp phòng hờ nếu nhập MSSV không có số ở cuối thì mặc định đẩy xuống cuối
+            invoiceTableBody.appendChild(newRow);
+        }
+
+        // TÍNH NĂNG BỔ SUNG: Cập nhật tổng tiền và kiểm tra định mức vượt 1.5 triệu
+        totalAmount += amount;
+        totalAmountCell.textContent = totalAmount.toLocaleString('vi-VN') + " VNĐ";
+
+        if (totalAmount > 1500000) {
+            alertLimit.classList.remove('d-none'); // Hiển thị thông báo vượt định mức
+        } else {
+            alertLimit.classList.add('d-none');
+        }
+
+        // Reset lại form nhập và xóa class validation để nhập lượt tiếp theo
+        invoiceForm.reset();
+        invoiceForm.classList.remove('was-validated');
+    });
+
+
+    // --- PHẦN 2: XỬ LÝ LOGIC TRANG DEBUG (HÀM ĐẾM NGƯỢC ĐÃ SỬA LỖI) ---
+    let timeLeft = 60;
+    let timerId;
+
+    function startTimer() {
+        // Đặt lại thời gian về 60 mỗi lần nhấn nút bắt đầu
+        timeLeft = 60; 
+        document.getElementById("timerDisplay").textContent = timeLeft;
+
+        if (timerId) clearInterval(timerId); 
+
+        timerId = setInterval(function() {
+            if (timeLeft > 0) {
+                timeLeft--;
+                document.getElementById("timerDisplay").textContent = timeLeft;
+            } else {
+                alert("Hết giờ!");
+                clearInterval(timerId); 
+            }
+        }, 1000); // 1000ms = 1 giây
+    }
+</script>
+</body>
+</html>
